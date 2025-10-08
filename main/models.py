@@ -1,4 +1,5 @@
 from django.db import models
+# from transfers.models import *
 from django.core.validators import MinValueValidator
 
 
