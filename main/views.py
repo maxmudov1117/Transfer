@@ -9,6 +9,9 @@ def home(request):
 
 def clubs_view(request):
     clubs = Club.objects.all()
+    country_query = request.GET.get('country')
+    if country_query:
+        clubs = clubs.filter(country__id=country_query)
 
     context = {
         'clubs': clubs,
@@ -57,3 +60,13 @@ def tryouts_view(request):
 
 def about_view(request):
     return render(request, 'about.html')
+
+def country_view(request, pk):
+    countrylar = Country.objects.all()
+
+    context = {
+        'countrylar':countrylar,
+
+    }
+
+    return render(request, "base.html", context=context)

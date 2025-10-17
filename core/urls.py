@@ -16,8 +16,7 @@ urlpatterns = [
     path('stats/', stat_view, name='stats'),
     path('tryouts/',tryouts_view, name="tryouts"),
     path('about/',about_view, name='about'),
-
-
+    path('country/',country_view, name="country"),
 ]
 
 urlpatterns += static(settings.MEDIA_URL, document_root = settings.MEDIA_ROOT)
